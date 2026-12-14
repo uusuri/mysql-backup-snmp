@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily MySQL backup
+
+[Timer]
+OnCalendar=*-*-* 02:00:00
+# После простоя выполнить пропущенный запуск.
+Persistent=true
+
+[Install]
+WantedBy=timers.target

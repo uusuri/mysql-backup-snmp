@@ -1,0 +1,9 @@
+.env*
+.DS_Store
+*.gpg
+*.pem
+*.key
+*.cnf
+*.event
+*.sql.gz
+*.local

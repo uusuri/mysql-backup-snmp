@@ -1,0 +1,23 @@
+[Unit]
+Description=Encrypted MySQL backup
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=mysqlbackup
+Group=mysqlbackup
+EnvironmentFile=/etc/mysql-backup/backup.env
+ExecStart=/opt/mysql-backup/bin/backup.sh
+# Два монтирования проверяются по маркерам внутри файловых систем.
+# Все прочие каталоги, включая каталог конфигурации, доступны только на чтение.
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+NoNewPrivileges=true
+UMask=0077
+StateDirectory=mysql-backup
+StateDirectoryMode=0700
+ReadWritePaths=/srv/backup/main /srv/backup/copy /srv/backup/metrics /var/lib/mysql-backup
+TimeoutStartSec=20min
+TimeoutStopSec=30s

@@ -1,0 +1,17 @@
+groups:
+  - name: mysql-backup
+    rules:
+      - alert: MySQLBackupFailed
+        expr: mysql_backup_success{job="mysql-backup"} == 0
+        annotations:
+          summary: Последний запуск завершился ошибкой
+      - alert: MySQLBackupStale
+        # Ежедневный запуск плюс час на отклонение от расписания.
+        expr: time() - mysql_backup_last_success_timestamp_seconds{job="mysql-backup"} > 90000
+        annotations:
+          summary: Нет подтверждённой копии за 25 часов
+      - alert: MySQLBackupInvisible
+        expr: up{job="mysql-backup"} == 0 or absent(mysql_backup_success{job="mysql-backup"})
+        for: 2m
+        annotations:
+          summary: Метрики копирования недоступны

@@ -1,0 +1,100 @@
+x-alt: &alt
+  image: case4-alt:local
+  networks: [lab]
+  user: "1500:1500"
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  read_only: true
+  tmpfs: [/tmp:mode=1777]
+x-mysql: &mysql
+  image: mysql:8.4
+  networks: [lab]
+  environment:
+    MYSQL_ROOT_PASSWORD_FILE: /init/root
+    MYSQL_ROOT_HOST: localhost
+  healthcheck:
+    test: ["CMD", "mysqladmin", "--protocol=tcp", "-h127.0.0.1", "ping", "--silent"]
+    interval: 2s
+    timeout: 3s
+    retries: 50
+services:
+  init:
+    image: case4-alt:local
+    build: .
+    network_mode: none
+    command: bash demo/init.sh
+    volumes:
+      - .:/app:ro
+      - srcinit:/source
+      - dstinit:/target
+      - cfg:/cfg
+      - recovery:/recovery
+      - traps:/traps
+      - metrics:/metrics
+      - state:/state
+      - primary:/primary
+      - replica:/replica
+  db:
+    <<: *mysql
+    volumes:
+      - srcinit:/init:ro
+      - srcinit:/docker-entrypoint-initdb.d:ro
+      - srcdata:/var/lib/mysql
+  clean:
+    <<: *mysql
+    volumes:
+      - dstinit:/init:ro
+      - dstinit:/docker-entrypoint-initdb.d:ro
+      - dstdata:/var/lib/mysql
+  worker:
+    <<: *alt
+    command: bash bin/backup.sh
+    environment:
+      SNMP_TARGET: udp:receiver:1162
+    volumes:
+      - .:/app:ro
+      - cfg:/cfg:ro
+      - state:/state
+      - metrics:/metrics
+      - primary:/primary
+      - replica:/replica
+  restore:
+    <<: *alt
+    volumes:
+      - .:/app:ro
+      - replica:/replica:ro
+      - recovery:/recovery
+  receiver:
+    <<: *alt
+    environment:
+      SNMP_PERSISTENT_DIR: /traps
+    command: snmptrapd -f -Lo -On -n -C -c /traps/receiver.conf udp:1162
+    volumes: [traps:/traps]
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    profiles: [monitoring]
+    networks: [lab]
+    volumes:
+      - ./config/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./config/rules.yml:/etc/prometheus/rules.yml:ro
+  pull:
+    image: nginx:alpine
+    networks: [lab]
+    volumes:
+      - metrics:/metrics:ro
+      - ./config/metrics.conf:/etc/nginx/conf.d/default.conf:ro
+networks:
+  lab:
+    internal: true
+volumes:
+  srcinit:
+  dstinit:
+  srcdata:
+  dstdata:
+  cfg:
+  recovery:
+  traps:
+  metrics:
+  state:
+  primary:
+  replica:

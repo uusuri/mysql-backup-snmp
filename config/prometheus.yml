@@ -1,0 +1,9 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+rule_files: ["rules.yml"]
+scrape_configs:
+  - job_name: mysql-backup
+    # Внешнему серверу нужен собственный адрес узла и защищённый канал.
+    static_configs:
+      - targets: ["pull:8080"]

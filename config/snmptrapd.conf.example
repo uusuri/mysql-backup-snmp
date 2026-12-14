@@ -1,0 +1,5 @@
+# Учебный приёмник. Перед запуском замените шаблоны, chmod 0600.
+# Для постоянного приёмника createUser помещают в persistent snmptrapd.conf
+# при остановленном snmptrapd. Не включайте disableAuthorization.
+createUser backup SHA-256 AUTH_TOKEN AES PRIV_TOKEN
+authUser log backup priv .1.3.6.1.4.1.32473.4.0.1

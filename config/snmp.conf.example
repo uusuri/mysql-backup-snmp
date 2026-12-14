@@ -1,0 +1,3 @@
+# Секреты только в конфигурации Net-SNMP с правами 0400 либо 0600.
+defAuthPassphrase AUTH_TOKEN
+defPrivPassphrase PRIV_TOKEN

@@ -1,0 +1,9 @@
+# Файл /etc/mysql-backup/mysql.cnf, владелец mysqlbackup, права 0400.
+# В сертификате должно быть DNS-имя сервера. Для mysqldump не задавайте
+# connect-timeout в общей секции [client]. Длительность ограничивает timeout.
+[client]
+host=db.internal.example
+user=reader
+password=REPLACE_WITH_RANDOM_SECRET
+ssl-mode=VERIFY_IDENTITY
+ssl-ca=/etc/mysql-backup/ca.pem

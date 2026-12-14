@@ -1,0 +1,106 @@
+01 / Environment
+ALT Container
+mysql  Ver 8.0.42-alt1 for Linux on aarch64 ((ALT p11))
+NET-SNMP version: 5.9.5.2
+8.4.13
+10000	100705000
+0886bfc43e7947cafbb38eb6b4ef5fae5b92e0b57a99799ba87685f51e0171c4  -
+02 / Backup
+data.sql.gz.gpg: OK
+data.sql.gz.gpg: OK
+run=20261214T035651Z-1f6e018b-921c-430f-8523-f25b5dbd3902 stage=complete exit=0 success=1 seconds=0.048 bytes=58924
+# HELP mysql_backup_success Whether the last completed backup succeeded.
+# TYPE mysql_backup_success gauge
+mysql_backup_success 1
+# HELP mysql_backup_duration_seconds Runtime excluding notifications.
+# TYPE mysql_backup_duration_seconds gauge
+mysql_backup_duration_seconds 0.048
+# HELP mysql_backup_last_success_timestamp_seconds Unix time of the last successful publication or zero.
+# TYPE mysql_backup_last_success_timestamp_seconds gauge
+mysql_backup_last_success_timestamp_seconds 1797220611
+# HELP mysql_backup_last_run_timestamp_seconds Unix time of the last completed attempt.
+# TYPE mysql_backup_last_run_timestamp_seconds gauge
+mysql_backup_last_run_timestamp_seconds 1797220611
+# HELP mysql_backup_exit_code Exit status of the backup job.
+# TYPE mysql_backup_exit_code gauge
+mysql_backup_exit_code 0
+# HELP mysql_backup_size_bytes Size of one encrypted archive or zero on failure.
+# TYPE mysql_backup_size_bytes gauge
+mysql_backup_size_bytes 58924
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"__name__":"mysql_backup_success","instance":"pull:8080","job":"mysql-backup"},"value":[1797220626.044,"1"]}]}}
+03 / Source offline
+ Container c4-1797220603-16353-worker-run-e9de0d140f68 Creating
+ Container c4-1797220603-16353-worker-run-e9de0d140f68 Created
+gpg: keybox '/tmp/tmp.XypikutxiW/pubring.kbx' created
+mysqldump: Got error: 2005: Unknown MySQL server host 'db' (-3) when trying to connect
+run=20261214T035707Z-646ec153-c6b4-4667-b44d-1ffd80bd5106 stage=dump exit=2 success=0 seconds=0.012 bytes=0
+Created directory: /state/snmp/cert_indexes
+SNMPv3 INFORM ack=1 run=20261214T035707Z-646ec153-c6b4-4667-b44d-1ffd80bd5106 stage=dump exit=2
+# HELP mysql_backup_success Whether the last completed backup succeeded.
+# TYPE mysql_backup_success gauge
+mysql_backup_success 0
+# HELP mysql_backup_duration_seconds Runtime excluding notifications.
+# TYPE mysql_backup_duration_seconds gauge
+mysql_backup_duration_seconds 0.012
+# HELP mysql_backup_last_success_timestamp_seconds Unix time of the last successful publication or zero.
+# TYPE mysql_backup_last_success_timestamp_seconds gauge
+mysql_backup_last_success_timestamp_seconds 1797220611
+# HELP mysql_backup_last_run_timestamp_seconds Unix time of the last completed attempt.
+# TYPE mysql_backup_last_run_timestamp_seconds gauge
+mysql_backup_last_run_timestamp_seconds 1797220627
+# HELP mysql_backup_exit_code Exit status of the backup job.
+# TYPE mysql_backup_exit_code gauge
+mysql_backup_exit_code 2
+# HELP mysql_backup_size_bytes Size of one encrypted archive or zero on failure.
+# TYPE mysql_backup_size_bytes gauge
+mysql_backup_size_bytes 0
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"__name__":"mysql_backup_success","instance":"pull:8080","job":"mysql-backup"},"value":[1797220640.543,"0"]}]}}
+.1.3.6.1.2.1.1.3.0 = Timeticks: (108055118) 12 days, 12:09:11.18	.1.3.6.1.6.3.1.1.4.1.0 = OID: .1.3.6.1.4.1.32473.4.0.1	.1.3.6.1.4.1.32473.4.1.0 = STRING: "run=20261214T035707Z-646ec153-c6b4-4667-b44d-1ffd80bd5106 stage=dump exit=2"
+data.sql.gz.gpg: OK
+data.sql.gz.gpg: OK
+04 / Corrupt a scratch copy
+data.sql.gz.gpg: FAILED
+corrupt_archive_rejected=1
+05 / Restore from replica while db is stopped
+data.sql.gz.gpg: OK
+restore=ok database=recovery
+10000	100705000
+0886bfc43e7947cafbb38eb6b4ef5fae5b92e0b57a99799ba87685f51e0171c4  -
+row_hash_match=1
+data.sql.gz.gpg: OK
+nonempty_target_rejected=1
+06 / No space reserve, system schema, concurrent run
+run=20261214T035722Z-4fee9819-284f-4999-bccb-5d561f3452ed stage=storage exit=73 success=0 seconds=0.005 bytes=0
+SNMPv3 INFORM ack=1 run=20261214T035722Z-4fee9819-284f-4999-bccb-5d561f3452ed stage=storage exit=73
+run=20261214T035723Z-76541125-0df0-40eb-928d-03d37768b6f9 stage=storage exit=73 success=0 seconds=0.005 bytes=0
+SNMPv3 INFORM ack=1 run=20261214T035723Z-76541125-0df0-40eb-928d-03d37768b6f9 stage=storage exit=73
+run=20261214T035723Z-c996bde9-419c-4fcd-86d7-f664ed1e33cf stage=config exit=64 success=0 seconds=0.006 bytes=0
+SNMPv3 INFORM ack=1 run=20261214T035723Z-c996bde9-419c-4fcd-86d7-f664ed1e33cf stage=config exit=64
+run=20261214T035723Z-413f8288-531c-491a-af43-2a3e6df9c572 stage=config exit=64 success=0 seconds=0.003 bytes=0
+SNMPv3 INFORM ack=1 run=20261214T035723Z-413f8288-531c-491a-af43-2a3e6df9c572 stage=config exit=64
+run=20261214T035723Z-df6e61ed-4841-4fe6-9e4a-2e3ef4a4ee6d stage=config exit=64 success=0 seconds=0.004 bytes=0
+SNMPv3 INFORM ack=1 run=20261214T035723Z-df6e61ed-4841-4fe6-9e4a-2e3ef4a4ee6d stage=config exit=64
+run=20261214T035724Z-d6771502-5458-4e41-aeff-e4419c7b66d2 stage=config exit=64 success=0 seconds=0.003 bytes=0
+SNMPv3 INFORM ack=1 run=20261214T035724Z-d6771502-5458-4e41-aeff-e4419c7b66d2 stage=config exit=64
+run=20261214T035724Z-0cc17790-68c4-4820-8172-8fa163e922d9 stage=lock exit=75 success=0 seconds=0.003 bytes=0
+SNMPv3 INFORM ack=1 run=20261214T035724Z-0cc17790-68c4-4820-8172-8fa163e922d9 stage=lock exit=75
+07 / Receiver offline and retry
+ Container c4-1797220603-16353-worker-run-612a9076a9ae Creating
+ Container c4-1797220603-16353-worker-run-612a9076a9ae Created
+run=20261214T035725Z-531461c9-3862-4a40-a212-281e560b8ed6 stage=config exit=64 success=0 seconds=0.002 bytes=0
+snmptrap:
+SNMPv3 INFORM ack=0 queued=1 run=20261214T035725Z-531461c9-3862-4a40-a212-281e560b8ed6 stage=config exit=64
+SNMP pending
+
+SNMPv3 INFORM ack=1 run=20261214T035725Z-531461c9-3862-4a40-a212-281e560b8ed6 stage=config exit=64
+outbox_empty=1
+08 / Stalled connection and recovery
+run=20261214T035729Z-b2028849-c882-4106-9db8-ad8c3ae0d468 stage=dump exit=124 success=0 seconds=2.013 bytes=0
+SNMPv3 INFORM ack=1 run=20261214T035729Z-b2028849-c882-4106-9db8-ad8c3ae0d468 stage=dump exit=124
+data.sql.gz.gpg: OK
+data.sql.gz.gpg: OK
+run=20261214T035731Z-bc217e67-15d9-4589-8b17-cbd1e08d9efc stage=complete exit=0 success=1 seconds=0.039 bytes=58924
+mysql_backup_success 1
+data.sql.gz.gpg: OK
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"__name__":"mysql_backup_success","instance":"pull:8080","job":"mysql-backup"},"value":[1797220655.888,"1"]}]}}
+PASS

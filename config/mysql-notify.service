@@ -1,0 +1,20 @@
+[Unit]
+Description=Retry pending SNMPv3 INFORM messages
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=mysqlbackup
+Group=mysqlbackup
+EnvironmentFile=/etc/mysql-backup/backup.env
+ExecStart=/opt/mysql-backup/bin/notify.sh
+# Повторная отправка не требует записи в каталоги с копиями.
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+NoNewPrivileges=true
+UMask=0077
+StateDirectory=mysql-backup
+StateDirectoryMode=0700
+ReadWritePaths=/var/lib/mysql-backup
+TimeoutStartSec=2min
